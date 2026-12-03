@@ -75,9 +75,41 @@
   "signals": [
     {"id": "LINCOLN_ODO_TRIP", "path": "Trips", "fmt": { "len": 24, "max": 1677721, "div": 10, "unit": "kilometers" }, "name": "Trip distance"}
   ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "407E"}, "freq": 1,
+  "signals": [
+    {"id": "LINCOLN_EXTERIOR_LIGHT_STATE", "path": "Lights", "name": "Exterior lighting state", "fmt": {"bix": 0, "len": 1, "map": {
+          "0":   { "description": "0", "value": "0" },
+          "216": { "description": "1", "value": "1" }
+        }}
+    }
+  ]},
 { "hdr": "726", "dbg": true, "cmd": {"22": "412A"}, "freq": 1,
   "signals": [
     {"id": "LINCOLN_DRIVER_WINDOW", "path": "Windows", "fmt": { "len": 16, "max": 65535, "unit": "percent" }, "name": "Driver window"}
+  ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "7151"}, "freq": 4,
+  "signals": [
+    {"id": "LINCOLN_HIGHBEAM_STATUS", "path": "Lights", "fmt": { "len": 16, "max": 2, "unit": "offon" }, "name": "High beam status"}
+  ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "C150"}, "freq": 3,
+  "signals": [
+    {"id": "LINCOLN_TRUNK_OPEN",          "path": "Doors", "fmt": {"bix": 11, "len": 1, "max": 1, "unit": "noyes" }, "name": "Trunk ajar"},
+    {"id": "LINCOLN_RRD_OPEN",            "path": "Doors", "fmt": {"bix": 12, "len": 1, "max": 1, "unit": "noyes" }, "name": "Rear right door ajar"},
+    {"id": "LINCOLN_RLD_OPEN",            "path": "Doors", "fmt": {"bix": 13, "len": 1, "max": 1, "unit": "noyes" }, "name": "Rear left door ajar"},
+    {"id": "LINCOLN_DRIVER_DOOR_OPEN",    "path": "Doors", "fmt": {"bix": 16, "len": 1, "max": 1, "unit": "noyes" }, "name": "Driver door ajar"},
+    {"id": "LINCOLN_PASSENGER_DOOR_OPEN", "path": "Doors", "fmt": {"bix": 17, "len": 1, "max": 1, "unit": "noyes" }, "name": "Passenger door ajar"}
+  ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "C154"}, "freq": 3,
+  "signals": [
+    {"id": "LINCOLN_HOOD_OPEN", "path": "Doors", "fmt": { "len": 1, "max": 1, "unit": "noyes" }, "name": "Hood ajar"}
+  ]},
+{ "hdr": "726", "dbg": true, "cmd": {"22": "C259"}, "freq": 2,
+  "signals": [
+    {"id": "LINCOLN_CENTRAL_LOCK_STATUS", "path": "Doors", "name": "Lock status", "fmt": {"len": 8, "map": {
+          "0": { "description": "Unlocked", "value": "UNLOCKED" },
+          "2": { "description": "Locked",   "value": "LOCKED" }
+        }}
+    }
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "280B"}, "freq": 5,
   "signals": [
@@ -85,37 +117,37 @@
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2813"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_FL",     "path": "Tires", "fmt": { "len": 16, "max": 3276, "div": 20,                               "unit": "psi" }, "name": "Front left tire pressure", "suggestedMetric": "frontLeftTirePressure"},
-    {"id": "LINCOLN_MAX_TP_FL", "path": "Tires", "fmt": { "len": 16, "max": 150,  "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi" }, "name": "Front left tire pressure", "suggestedMetric": "frontLeftTirePressure"}
+    {"id": "LINCOLN_TP_FL",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi" }, "name": "Front left tire pressure", "suggestedMetric": "frontLeftTirePressure"},
+    {"id": "LINCOLN_MAX_TP_FL", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi" }, "name": "Front left tire pressure", "suggestedMetric": "frontLeftTirePressure"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2814"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_FR",     "path": "Tires", "fmt": { "len": 16, "max": 3276, "div": 20,                               "unit": "psi" }, "name": "Front right tire pressure", "suggestedMetric": "frontRightTirePressure"},
-    {"id": "LINCOLN_MAX_TP_FR", "path": "Tires", "fmt": { "len": 16, "max": 150,  "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi" }, "name": "Front right tire pressure", "suggestedMetric": "frontRightTirePressure"}
+    {"id": "LINCOLN_TP_FR",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi" }, "name": "Front right tire pressure", "suggestedMetric": "frontRightTirePressure"},
+    {"id": "LINCOLN_MAX_TP_FR", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi" }, "name": "Front right tire pressure", "suggestedMetric": "frontRightTirePressure"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2815"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_RRO",     "path": "Tires", "fmt": { "len": 16, "max": 3276, "div": 20,                               "unit": "psi" }, "name": "Rear right outer tire pressure", "suggestedMetric": "rearRightTirePressure"},
-    {"id": "LINCOLN_TP_RR",      "path": "Tires", "fmt": { "len": 16, "max": 255,  "div": 20,                               "unit": "psi" }, "name": "Rear right tire pressure",       "suggestedMetric": "rearRightTirePressure"},
-    {"id": "LINCOLN_MAX_TP_RRO", "path": "Tires", "fmt": { "len": 16, "max": 150,  "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi" }, "name": "Rear right outer tire pressure", "suggestedMetric": "rearRightTirePressure"}
+    {"id": "LINCOLN_TP_RRO",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi" }, "name": "Rear right outer tire pressure", "suggestedMetric": "rearRightTirePressure"},
+    {"id": "LINCOLN_TP_RR",      "path": "Tires", "fmt": { "len": 16, "max": 255,    "div": 20,                                  "unit": "psi" }, "name": "Rear right tire pressure",       "suggestedMetric": "rearRightTirePressure"},
+    {"id": "LINCOLN_MAX_TP_RRO", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi" }, "name": "Rear right outer tire pressure", "suggestedMetric": "rearRightTirePressure"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2816"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_RLO",     "path": "Tires", "fmt": { "len": 16, "max": 3276, "div": 20,                               "unit": "psi" }, "name": "Rear left outer tire pressure", "suggestedMetric": "rearLeftTirePressure"},
-    {"id": "LINCOLN_TP_RL",      "path": "Tires", "fmt": { "len": 16, "max": 255,  "div": 20,                               "unit": "psi" }, "name": "Rear left tire pressure",       "suggestedMetric": "rearLeftTirePressure"},
-    {"id": "LINCOLN_MAX_TP_RLO", "path": "Tires", "fmt": { "len": 16, "max": 150,  "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi" }, "name": "Rear left outer tire pressure", "suggestedMetric": "rearLeftTirePressure"}
+    {"id": "LINCOLN_TP_RLO",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi" }, "name": "Rear left outer tire pressure", "suggestedMetric": "rearLeftTirePressure"},
+    {"id": "LINCOLN_TP_RL",      "path": "Tires", "fmt": { "len": 16, "max": 255,    "div": 20,                                  "unit": "psi" }, "name": "Rear left tire pressure",       "suggestedMetric": "rearLeftTirePressure"},
+    {"id": "LINCOLN_MAX_TP_RLO", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi" }, "name": "Rear left outer tire pressure", "suggestedMetric": "rearLeftTirePressure"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2817"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_RRI",     "path": "Tires", "fmt": { "len": 16, "max": 150,   "div": 20,               "nullmax": 150, "unit": "psi"    }, "name": "Rear right inner tire pressure",      "suggestedMetric": "rearRightTirePressure"},
-    {"id": "LINCOLN_TP_RRI_RAW", "path": "Tires", "fmt": { "len": 16, "max": 65535,                                          "unit": "scalar" }, "name": "Rear right inner tire pressure slot", "description": "A rear inner tire position, which this car does not have. Raw count; dual-wheel trucks read it at 1/20 psi."},
-    {"id": "LINCOLN_MAX_TP_RRI", "path": "Tires", "fmt": { "len": 16, "max": 150,   "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi"    }, "name": "Tire pressure, rear right inner"}
+    {"id": "LINCOLN_TP_RRI",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi"    }, "name": "Rear right inner tire pressure"},
+    {"id": "LINCOLN_TP_RRI_RAW", "path": "Tires", "fmt": { "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Rear right inner tire pressure slot", "description": "A rear inner tire position, which this car does not have. Raw count; dual-wheel trucks read it at 1/20 psi."},
+    {"id": "LINCOLN_MAX_TP_RRI", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi"    }, "name": "Tire pressure, rear right inner"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "2818"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_TP_RLI",     "path": "Tires", "fmt": { "len": 16, "max": 150,   "div": 20,               "nullmax": 150, "unit": "psi"    }, "name": "Rear left inner tire pressure",      "suggestedMetric": "rearLeftTirePressure"},
-    {"id": "LINCOLN_TP_RLI_RAW", "path": "Tires", "fmt": { "len": 16, "max": 65535,                                          "unit": "scalar" }, "name": "Rear left inner tire pressure slot", "description": "A rear inner tire position, which this car does not have. Raw count; dual-wheel trucks read it at 1/20 psi."},
-    {"id": "LINCOLN_MAX_TP_RLI", "path": "Tires", "fmt": { "len": 16, "max": 150,   "div": 20, "nullmin": 0, "nullmax": 150, "unit": "psi"    }, "name": "Tire pressure, rear left inner"}
+    {"id": "LINCOLN_TP_RLI",     "path": "Tires", "fmt": { "len": 16, "max": 149.95, "div": 20,               "nullmax": 149.95, "unit": "psi"    }, "name": "Rear left inner tire pressure"},
+    {"id": "LINCOLN_TP_RLI_RAW", "path": "Tires", "fmt": { "len": 16, "max": 65535,                                              "unit": "scalar" }, "name": "Rear left inner tire pressure slot", "description": "A rear inner tire position, which this car does not have. Raw count; dual-wheel trucks read it at 1/20 psi."},
+    {"id": "LINCOLN_MAX_TP_RLI", "path": "Tires", "fmt": { "len": 16, "max": 150,    "div": 20, "nullmin": 0, "nullmax": 150,    "unit": "psi"    }, "name": "Tire pressure, rear left inner"}
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "401E"}, "freq": 1,
   "signals": [
@@ -155,14 +187,6 @@
   "signals": [
     {"id": "LINCOLN_VEH_BAT_CURRENT", "path": "Battery", "fmt": { "len": 8, "max": 128, "min": -127, "add": -127, "unit": "amps" }, "name": "12V battery current"}
   ]},
-{ "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "407E"}, "freq": 1,
-  "signals": [
-    {"id": "LINCOLN_EXTERIOR_LIGHT_STATE", "path": "Lights", "name": "Exterior lighting state", "fmt": {"bix": 0, "len": 1, "map": {
-          "0":   { "description": "0", "value": "0" },
-          "216": { "description": "1", "value": "1" }
-        }}
-    }
-  ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "4090"}, "freq": 1,
   "signals": [
     {"id": "LINCOLN_BAT_CURRENT_726", "path": "Engine", "fmt": { "len": 16, "max": 3584.2375, "min": -511.7, "div": 16, "add": -511.7, "unit": "amps" }, "name": "Battery current"}
@@ -197,30 +221,6 @@
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "423C"}, "freq": 1,
   "signals": [
     {"id": "LINCOLN_VEH_BAT_B_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 1023.96, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "Second battery current"}
-  ]},
-{ "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "7151"}, "freq": 4,
-  "signals": [
-    {"id": "LINCOLN_HIGH_BEAM", "path": "Lights", "fmt": { "len": 16, "max": 2, "unit": "offon" }, "name": "High beam status"}
-  ]},
-{ "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "C150"}, "freq": 3,
-  "signals": [
-    {"id": "LINCOLN_TRUNK_OPEN",          "path": "Doors", "fmt": {"bix": 11, "len": 1, "max": 1, "unit": "noyes" }, "name": "Trunk ajar?"},
-    {"id": "LINCOLN_RRD_OPEN",            "path": "Doors", "fmt": {"bix": 12, "len": 1, "max": 1, "unit": "noyes" }, "name": "Rear right door ajar?"},
-    {"id": "LINCOLN_RLD_OPEN",            "path": "Doors", "fmt": {"bix": 13, "len": 1, "max": 1, "unit": "noyes" }, "name": "Rear left door ajar?"},
-    {"id": "LINCOLN_DRIVER_DOOR_OPEN",    "path": "Doors", "fmt": {"bix": 16, "len": 1, "max": 1, "unit": "noyes" }, "name": "Driver door ajar"},
-    {"id": "LINCOLN_PASSENGER_DOOR_OPEN", "path": "Doors", "fmt": {"bix": 17, "len": 1, "max": 1, "unit": "noyes" }, "name": "Passenger door ajar?"}
-  ]},
-{ "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "C154"}, "freq": 3,
-  "signals": [
-    {"id": "LINCOLN_HOOD_OPEN", "path": "Doors", "fmt": { "len": 1, "max": 1, "unit": "noyes" }, "name": "Hood ajar?"}
-  ]},
-{ "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "C259"}, "freq": 2,
-  "signals": [
-    {"id": "LINCOLN_CENTRAL_LOCK_STATUS", "path": "Doors", "name": "Lock status", "fmt": {"len": 8, "map": {
-          "0": { "description": "Unlocked", "value": "UNLOCKED" },
-          "2": { "description": "Locked",   "value": "LOCKED" }
-        }}
-    }
   ]},
 { "hdr": "726", "rax": "72E", "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
@@ -330,7 +330,8 @@
   ]},
 { "hdr": "764", "dbg": true, "cmd": {"22": "A224"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_CC_TGT_VSS", "path": "Cruise control", "fmt": { "len": 16, "max": 736, "min": -736, "mul": 3.6, "div": 10, "sign": true, "unit": "kilometersPerHour" }, "name": "Target vehicle speed", "description": "The speed of the vehicle ahead of you."}
+    {"id": "LINCOLN_CC_TGT_VSS_RAW", "path": "Cruise control", "fmt": { "len": 16, "max": 65535,                                                   "unit": "scalar"            }, "name": "Cruise target speed, raw", "description": "The speed of the vehicle ahead of you."},
+    {"id": "LINCOLN_CC_TGT_VSS",     "path": "Cruise control", "fmt": { "len": 16, "max": 736,   "min": -736, "mul": 3.6, "div": 10, "sign": true, "unit": "kilometersPerHour" }, "name": "Target vehicle speed",     "description": "The speed of the vehicle ahead of you."}
   ]},
 { "hdr": "764", "rax": "76C", "dbg": true, "cmd": {"22": "A220"}, "freq": 1,
   "signals": [
@@ -419,8 +420,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0301"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_MAP_V",             "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "div": 1024,                 "unit": "volts" },                                                   "name": "Manifold pressure sensor voltage",                                                  "description": "Typically varies from 1 volt at idle to 5 volts during wide open throttle."},
-    {"id": "LINCOLN_[ECU] MAP voltage", "fmt":            {      "len": 16, "max": 5,            "mul": 0.0009765625,              "unit": "volts" },              "name": "Manifold absolute pressure sensor voltage", "description": "Typically varies from 1 volt at idle to 5 volts during wide open throttle."}
+    {"id": "LINCOLN_MAP_V",             "fmt": { "len": 16, "max": 5,                      "div": 1024, "unit": "volts" }, "name": "Manifold absolute pressure sensor voltage", "description": "Typically varies from 1 volt at idle to 5 volts during wide open throttle."},
+    {"id": "LINCOLN_[ECU] MAP voltage", "fmt": { "len": 16, "max": 5, "mul": 0.0009765625,              "unit": "volts" }, "name": "Manifold absolute pressure sensor voltage", "description": "Typically varies from 1 volt at idle to 5 volts during wide open throttle."}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0304"}, "freq": 1,
   "signals": [
@@ -428,52 +429,47 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0307"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_LPFP_DUTY",             "path": "Engine", "fmt": {          "len": 16,  "max": 100,                      "mul": 25, "div": 8192,                   "unit": "percent" },                                                     "name": "Fuel pump duty cycle, low pressure"},
-    {"id": "LINCOLN_[ECU] LPFP duty cycle", "fmt":            {      "len": 16, "max": 100,             "mul": 0.0030517578,                         "unit": "percent" },                "name": "Low pressure fuel pump commanded duty cycle"}
+    {"id": "LINCOLN_LPFP_DUTY",     "fmt":            {      "len": 16, "max": 100,             "mul": 0.0030517578,                         "unit": "percent" },                "name": "Low pressure fuel pump commanded duty cycle"},
+    {"id": "LINCOLN_MAX_LPFP_DUTY", "path": "Engine", "fmt": {          "len": 16,  "max": 100,                      "mul": 25, "div": 8192,                   "unit": "percent" },                                                     "name": "Fuel pump duty cycle, low pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "030F"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_CL",                     "path": "Engine", "fmt": {          "len": 16, "max": 1.9999,                      "div": 32768,                  "unit": "scalar" },                          "name": "Lambda, commanded",                                                                                                                  "description": "The ratio of oxygen in the combustion chamber compared to the amount that should have been present for ideal combustion."},
-    {"id": "LINCOLN_[ECU] Commanded lambda", "fmt":            {      "len": 16, "max": 5,                 "mul": 0.0000305176,               "unit": "scalar" },               "name": "Commanded lambda", "description": "The ratio of of oxygen in the combustion chamber compared to the amount that should have been present for ideal combustion."}
+    {"id": "LINCOLN_CL",                     "fmt": { "len": 16, "max": 1.9999, "mul": 0.0000305176, "unit": "scalar" }, "name": "Commanded lambda", "description": "The ratio of of oxygen in the combustion chamber compared to the amount that should have been present for ideal combustion."},
+    {"id": "LINCOLN_[ECU] Commanded lambda", "fmt": { "len": 16, "max": 5,      "mul": 0.0000305176, "unit": "scalar" }, "name": "Commanded lambda", "description": "The ratio of of oxygen in the combustion chamber compared to the amount that should have been present for ideal combustion."}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0316"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_INT_DUTY",                "path": "Engine", "fmt": {          "len": 16,  "max": 100,                      "mul": 25, "div": 8192,                   "unit": "percent" },                                                 "name": "Camshaft solenoid duty cycle, intake"},
-    {"id": "LINCOLN_[ECU] VCT intake duty cycle", "fmt":            {      "len": 16, "max": 100,             "mul": 0.0030517578,                         "unit": "percent" },                "name": "VCT intake camshaft solenoid duty cycle"}
+    {"id": "LINCOLN_VCT_INT_DUTY", "fmt": { "len": 16, "max": 100, "mul": 0.0030517578, "unit": "percent" }, "name": "Variable cam timing intake camshaft solenoid duty cycle"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0317"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_EXH_DUTY",                 "path": "Engine", "fmt": {          "len": 16,  "max": 100,                      "mul": 25, "div": 8192,                   "unit": "percent" },                                                  "name": "Camshaft solenoid duty cycle, exhaust"},
-    {"id": "LINCOLN_[ECU] VCT exhaust duty cycle", "fmt":            {      "len": 16, "max": 100,             "mul": 0.0030517578,                         "unit": "percent" },                "name": "VCT exhaust camshaft solenoid duty cycle"}
+    {"id": "LINCOLN_VCT_EXH_DUTY", "fmt": { "len": 16, "max": 100, "mul": 0.0030517578, "unit": "percent" }, "name": "Variable cam timing exhaust camshaft solenoid duty cycle"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0318"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_INT_ACT",             "path": "Engine", "fmt": {          "len": 16, "max": 0,              "div": 16,                                 "unit": "degrees" },                                    "name": "Camshaft position, intake actual"},
-    {"id": "LINCOLN_[ECU] VCT intake actual", "fmt":            {      "len": 16, "max": 50, "min": -50, "div": 16,            "sign": true, "unit": "degrees" },                "name": "VCT intake camshaft actual"}
+    {"id": "LINCOLN_VCT_INT_ACT", "fmt": { "len": 16, "max": 50, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing intake camshaft actual"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0319"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_EXH_ACT",              "path": "Engine", "fmt": {          "len": 16, "max": 50,             "div": 16,                                 "unit": "degrees" },                                     "name": "Camshaft position, exhaust actual"},
-    {"id": "LINCOLN_[ECU] VCT exhaust actual", "fmt":            {      "len": 16, "max": 50, "min": -50, "div": 16,            "sign": true, "unit": "degrees" },                "name": "VCT exhaust camshaft actual"}
+    {"id": "LINCOLN_VCT_EXH_ACT", "fmt": { "len": 16, "max": 50, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing exhaust camshaft actual"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "031A"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_INT_ERR", "path": "Engine", "fmt": { "len": 16, "max": 50, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Camshaft position error, intake"}
+    {"id": "LINCOLN_VCT_INT_ERR", "fmt": { "len": 16, "max": 50, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing intake camshaft error"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "031B"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_EXH_ERR",             "path": "Engine", "fmt": {          "len": 16, "max": 50,             "div": 16,                                 "unit": "degrees" },                                    "name": "Camshaft position error, exhaust"},
-    {"id": "LINCOLN_[ECU] VCT exhaust error", "fmt":            {      "len": 16, "max": 50, "min": -50, "div": 16,            "sign": true, "unit": "degrees" },                "name": "VCT exhaust camshaft error"}
+    {"id": "LINCOLN_VCT_EXH_ERR", "fmt": { "len": 16, "max": 50, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing exhaust camshaft error"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0324"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_HPFP_V",                    "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                                "name": "Fuel rail sensor voltage, high pressure"},
-    {"id": "LINCOLN_[ECU] HPFP sensor voltage", "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "High pressure fuel rail sensor voltage"}
+    {"id": "LINCOLN_HPFP_V",     "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "High pressure fuel rail sensor voltage"},
+    {"id": "LINCOLN_MAX_HPFP_V", "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                                "name": "Fuel rail sensor voltage, high pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "032B"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_ACC_POS",                          "path": "Engine", "fmt": {         "len": 8,   "max": 100,             "div": 2,                   "unit": "percent" },                                    "name": "Accelerator position"},
-    {"id": "LINCOLN_[ECU] Accelerator pedal position", "fmt":            {      "len": 8, "max": 100,             "mul": 0.5,           "unit": "percent" },                "name": "Accelerator Pedal Position"}
+    {"id": "LINCOLN_ACC_POS",                          "fmt": { "len": 8, "max": 100,             "div": 2, "unit": "percent" }, "name": "Accelerator pedal position"},
+    {"id": "LINCOLN_[ECU] Accelerator pedal position", "fmt": { "len": 8, "max": 100, "mul": 0.5,           "unit": "percent" }, "name": "Accelerator Pedal Position"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0334"}, "freq": 2,
   "signals": [
@@ -481,13 +477,12 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0338"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_ETC_TRIM_LRN",     "path": "Engine", "fmt": {          "len": 16, "max": 63.9,  "min": -64,             "div": 512,               "sign": true,                   "unit": "degrees" },                                                        "name": "Throttle control trim angle, learned"},
-    {"id": "LINCOLN_ETC_TRIM_LEARNED", "fmt":            {      "len": 16, "max": 64, "min": -63.9,             "div": 512,             "sign": true,               "unit": "degrees" },                "name": "Electronic throttle control learned trim angle"}
+    {"id": "LINCOLN_ETC_TRIM_LEARNED", "fmt": { "len": 16, "max": 63.9, "min": -64, "div": 512, "sign": true, "unit": "degrees" }, "name": "Electronic throttle control learned trim angle"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "033C"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_TIP_V",                    "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1024,                 "unit": "volts" },                                                "name": "Throttle inlet pressure sensor voltage"},
-    {"id": "LINCOLN_[ECU] TIP sensor voltage", "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048828125,                        "unit": "volts" },              "name": "Throttle inlet pressure sensor voltage"}
+    {"id": "LINCOLN_TIP_V",     "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048828125,                        "unit": "volts" },              "name": "Throttle inlet pressure sensor voltage"},
+    {"id": "LINCOLN_MAX_TIP_V", "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1024,                 "unit": "volts" },                                                "name": "Throttle inlet pressure sensor voltage"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "033D"}, "freq": 1,
   "signals": [
@@ -495,8 +490,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "033E"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_TIP_ABS",              "path": "Engine", "fmt": {          "len": 16, "max": 60,                      "mul": 37, "div": 33441,               "unit": "psi" },                                          "name": "Throttle inlet pressure"},
-    {"id": "LINCOLN_[ECU] TIP actual abs", "fmt":            {      "len": 16, "max": 60,            "mul": 0.0011064263,                          "unit": "psi" },            "name": "Throttle inlet pressure absolute"}
+    {"id": "LINCOLN_TIP_ABS",     "fmt":            {      "len": 16, "max": 60,            "mul": 0.0011064263,                          "unit": "psi" },            "name": "Throttle inlet pressure absolute"},
+    {"id": "LINCOLN_MAX_TIP_ABS", "path": "Engine", "fmt": {          "len": 16, "max": 60,                      "mul": 37, "div": 33441,               "unit": "psi" },                                          "name": "Throttle inlet pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0345"}, "freq": 1,
   "signals": [
@@ -504,18 +499,17 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0353"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_BARO",       "path": "Engine", "fmt": {          "len": 16, "max": 20, "min": 8,            "mul": 615, "div": 16963,               "unit": "psi" },                             "name": "Barometric pressure",           "suggestedMetric": "barometricPressure"},
-    {"id": "LINCOLN_[ECU] Baro", "fmt":            {      "len": 16, "max": 20, "min": 8,  "mul": 0.0362553791,                           "unit": "psi" },            "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+    {"id": "LINCOLN_BARO", "fmt": { "len": 16, "max": 20, "min": 8, "mul": 0.0362553791, "unit": "psi" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "035A"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_BARO_V",              "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                            "name": "Barometric pressure sensor voltage"},
-    {"id": "LINCOLN_[ECU] Baro Sensor V", "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "Barometric pressure sensor voltage"}
+    {"id": "LINCOLN_BARO_V",     "fmt":            {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "Barometric pressure sensor voltage"},
+    {"id": "LINCOLN_MAX_BARO_V", "path": "Engine", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                            "name": "Barometric pressure sensor voltage"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "035F"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_RO2_V",           "path": "Engine", "fmt": {          "len": 16, "max": 1,                      "div": 1024,                 "unit": "volts" },                         "name": "O2 sensor voltage, rear"},
-    {"id": "LINCOLN_[ECU] Rear O2 V", "fmt":            {      "len": 16, "max": 1,            "mul": 0.0009765625,              "unit": "volts" },              "name": "Rear O2 voltage"}
+    {"id": "LINCOLN_RO2_V",           "fmt": { "len": 16, "max": 1,                      "div": 1024, "unit": "volts" }, "name": "Rear O2 voltage"},
+    {"id": "LINCOLN_[ECU] Rear O2 V", "fmt": { "len": 16, "max": 1, "mul": 0.0009765625,              "unit": "volts" }, "name": "Rear O2 voltage"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0370"}, "freq": 1,
   "signals": [
@@ -547,19 +541,18 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "038E"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_EVAP_V",   "path": "Engine", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "volts"  }, "name": "Evaporative pressure sensor voltage"},
-    {"id": "LINCOLN_EVAP_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535,               "unit": "scalar" }, "name": "Evaporative pressure sensor, raw count"}
+    {"id": "LINCOLN_EVAP_V",   "fmt":            {      "len": 16, "max": 65.535,               "div": 1000, "unit": "volts" },               "name": "Evaporative vapor pressure sensor voltage"},
+    {"id": "LINCOLN_EVAP_RAW", "path": "Engine", "fmt": {          "len": 16,     "max": 65535,                              "unit": "scalar" },                                                   "name": "Evaporative pressure sensor, raw count"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "038F"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_ECT",       "path": "Engine", "fmt": {          "len": 16,      "max": 511, "min": -512,            "div": 64,               "sign": true,                   "unit": "celsius" },                                    "name": "Coolant temperature", "suggestedMetric": "engineCoolantTemperature"},
-    {"id": "LINCOLN_[ECU] ECT", "fmt":            {      "len": 16, "max": 148.889, "min": -40,              "div": 64,            "sign": true,               "unit": "celsius" },                "name": "Engine coolant temperature"},
-    {"id": "LINCOLN_MAX_ECT",   "path": "Engine", "fmt": {          "len": 16,      "max": 511, "min": -512,            "div": 64,               "sign": true,                   "unit": "celsius" },                                    "name": "Coolant temperature"}
+    {"id": "LINCOLN_ECT",     "fmt":            {      "len": 16, "max": 148.889, "min": -40,              "div": 64,            "sign": true,               "unit": "celsius" },                "name": "Engine coolant temperature"},
+    {"id": "LINCOLN_MAX_ECT", "path": "Engine", "fmt": {          "len": 16,      "max": 511, "min": -512,            "div": 64,               "sign": true,                   "unit": "celsius" },                                    "name": "Coolant temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0393"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_AC_P",              "path": "Climate", "fmt": {          "len": 16,   "max": 1000,                      "mul": 245251, "div": 845473,               "unit": "psi" },                                              "name": "A/C compressor pressure"},
-    {"id": "LINCOLN_[ECU] AC Pressure", "fmt":             {      "len": 16, "max": 1000, "min": -100, "mul": 0.2900754962,                               "unit": "psi" },            "name": "Air conditioning compressor pressure"}
+    {"id": "LINCOLN_AC_P",              "fmt": { "len": 16, "max": 1000,              "mul": 0.2900754962, "unit": "psi" }, "name": "Air conditioning compressor pressure"},
+    {"id": "LINCOLN_[ECU] AC Pressure", "fmt": { "len": 16, "max": 1000, "min": -100, "mul": 0.2900754962, "unit": "psi" }, "name": "Air conditioning compressor pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0398"}, "freq": 1,
   "signals": [
@@ -575,23 +568,20 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03BA"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_AAT_V",              "path": "Climate", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                                "name": "Ambient temperature sensor voltage"},
-    {"id": "LINCOLN_[ECU] AAT Sensor V", "fmt":             {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "Ambient air temperature sensor voltage"}
+    {"id": "LINCOLN_AAT_V",     "fmt":             {      "len": 16, "max": 5,            "mul": 0.0048875855,                        "unit": "volts" },              "name": "Ambient air temperature sensor voltage"},
+    {"id": "LINCOLN_MAX_AAT_V", "path": "Climate", "fmt": {          "len": 16, "max": 5,                      "mul": 5, "div": 1023,                 "unit": "volts" },                                                "name": "Ambient temperature sensor voltage"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03BB"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_EXH_DES",       "path": "Engine", "fmt": {          "len": 16, "max": 2047, "min": -2047,            "div": 16,               "sign": true,                   "unit": "degrees" },                                 "name": "Camshaft position, exhaust desired"},
-    {"id": "LINCOLN_[ECU] VCT Exh Des", "fmt":            {      "len": 16, "max": 50,                            "div": 16,            "sign": true,               "unit": "degrees" },                "name": "VCT exhaust cam desired"}
+    {"id": "LINCOLN_VCT_EXH_DES", "fmt": { "len": 16, "max": 50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing exhaust cam desired"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03BC"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_VCT_INT_DES",       "path": "Engine", "fmt": {          "len": 16, "max": 2047, "min": -2047,            "div": 16,               "sign": true,                   "unit": "degrees" },                                "name": "Camshaft position, intake desired"},
-    {"id": "LINCOLN_[ECU] VCT Int Des", "fmt":            {      "len": 16, "max": 40, "min": -50,                "div": 16,            "sign": true,               "unit": "degrees" },                "name": "VCT intake cam desired"}
+    {"id": "LINCOLN_VCT_INT_DES", "fmt": { "len": 16, "max": 40, "min": -50, "div": 16, "sign": true, "unit": "degrees" }, "name": "Variable cam timing intake cam desired"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03BD"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_CL_LC",                "path": "Engine", "fmt": {          "len": 16,   "max": 3.9, "min": -4,              "div": 8192,               "sign": true,                  "unit": "scalar" },                                       "name": "Lambda correction"},
-    {"id": "LINCOLN_[ECU] CL Lambda Corr", "fmt":            {      "len": 16, "max": 3.99, "min": -4,             "div": 8192,              "sign": true,               "unit": "scalar" },               "name": "Closed loop lambda correction"}
+    {"id": "LINCOLN_CL_LC", "fmt": { "len": 16, "max": 3.99, "min": -4, "div": 8192, "sign": true, "unit": "scalar" }, "name": "Closed loop lambda correction"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03C0"}, "freq": 1,
   "signals": [
@@ -603,12 +593,12 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03CA"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_MCT", "path": "Engine", "fmt": { "len": 8, "max": 148.889, "unit": "celsius" }, "name": "Manifold temperature"}
+    {"id": "LINCOLN_MCT", "fmt": { "len": 8, "max": 148.889, "unit": "celsius" }, "name": "Manifold charge temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03DC"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_HPFP_DES",     "path": "Engine", "fmt": { "len": 16, "max": 3500,   "mul": 1.4503773969, "unit": "psi"        }, "name": "Fuel pressure, high desired"},
-    {"id": "LINCOLN_MAX_HPFP_DES", "path": "Engine", "fmt": { "len": 16, "max": 655350, "mul": 10,           "unit": "kilopascal" }, "name": "Fuel pressure, high desired"}
+    {"id": "LINCOLN_HPFP_DES",     "fmt":            {      "len": 16, "max": 3500,                "mul": 1.4503773969,            "unit": "psi" },                   "name": "High pressure fuel pressure desired"},
+    {"id": "LINCOLN_MAX_HPFP_DES", "path": "Engine", "fmt": {          "len": 16,   "max": 655350,                      "mul": 10,               "unit": "kilopascal" },                                             "name": "Fuel pressure, high desired"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03E3"}, "freq": 1,
   "signals": [
@@ -616,7 +606,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03E8"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_OAR", "path": "Engine", "fmt": { "len": 16, "max": 1, "min": -1, "div": 16384, "sign": true, "unit": "scalar" }, "name": "Octane adjustment"}
+    {"id": "LINCOLN_OAR", "fmt": { "len": 16, "max": 1, "min": -1, "div": 16384, "sign": true, "unit": "scalar" }, "name": "Octane adjust ratio"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "03EC"}, "freq": 0.25,
   "signals": [
@@ -1186,7 +1176,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1E12"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_GEAR", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "suggestedMetric": "gear", "fmt": {"len": 8, "map": {
+    {"id": "LINCOLN_GEAR_7E0", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "suggestedMetric": "gear", "fmt": {"len": 8, "map": {
           "1":  { "description": "First gear",   "value": "1" },
           "2":  { "description": "Second gear",  "value": "2" },
           "3":  { "description": "Third gear",   "value": "3" },
@@ -1199,7 +1189,7 @@
           "10": { "description": "Tenth gear",   "value": "10" }
         }}
     },
-    {"id": "LINCOLN_MAX_GEAR", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "fmt": {"len": 8, "map": {
+    {"id": "LINCOLN_GEAR", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "fmt": {"len": 8, "map": {
           "1":  { "description": "First gear",   "value": "1" },
           "2":  { "description": "Second gear",  "value": "2" },
           "3":  { "description": "Third gear",   "value": "3" },
@@ -1262,7 +1252,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1E23"}, "freq": 0.25,
   "signals": [
-    {"id": "LINCOLN_GEAR_SHFT", "path": "Transmission", "name": "Shift gear", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
+    {"id": "LINCOLN_GEAR_SHFT_7E0", "path": "Transmission", "name": "Shift gear", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
           "10":  { "description": "Manual",  "value": "MANUAL" },
           "20":  { "description": "Low",     "value": "LOW" },
           "40":  { "description": "Drive",   "value": "DRIVE" },
@@ -1274,6 +1264,14 @@
           "101": { "description": "Reverse", "value": "REVERSE" },
           "102": { "description": "Neutral", "value": "NEUTRAL" },
           "103": { "description": "Drive",   "value": "DRIVE" }
+        }}
+    },
+    {"id": "LINCOLN_GEAR_SHFT", "path": "Transmission", "name": "Gear, shift", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
+          "10": { "description": "Manual",  "value": "MANUAL" },
+          "46": { "description": "Drive",   "value": "DRIVE" },
+          "50": { "description": "Neutral", "value": "NEUTRAL" },
+          "60": { "description": "Reverse", "value": "REVERSE" },
+          "70": { "description": "Park",    "value": "PARK" }
         }}
     },
     {"id": "LINCOLN_GEAR_POS", "path": "Transmission", "name": "Gear position", "suggestedMetric": "gearSelector", "fmt": {"len": 8, "map": {
@@ -1348,8 +1346,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "fcm1": true, "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
-    {"id": "LINCOLN_ODO_7E0",     "path": "Trips", "fmt": { "len": 24, "max": 16777215,                      "unit": "kilometers" }, "name": "Odometer"},
     {"id": "LINCOLN_ODO",         "path": "Trips", "fmt": { "len": 24, "max": 16777215,                      "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"},
+    {"id": "LINCOLN_ODO_7E0",     "path": "Trips", "fmt": { "len": 24, "max": 16777215,                      "unit": "kilometers" }, "name": "Odometer"},
     {"id": "LINCOLN_MAX_ODO_7E0", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DD05"}, "freq": 10,
@@ -1405,7 +1403,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F42F"}, "freq": 1,
   "signals": [
-    {"id": "LINCOLN_FLI", "path": "Fuel", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
+    {"id": "LINCOLN_FLI_7E0", "path": "Fuel", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"},
+    {"id": "LINCOLN_FLI",     "path": "Fuel", "fmt": { "len": 8, "max": 255, "mul": 100, "div": 255, "unit": "percent" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F430"}, "freq": 60,
   "signals": [

@@ -236,7 +236,7 @@
   ]},
 { "hdr": "730", "rax": "738", "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
-    {"id": "LINCOLN_ODO_PSCM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, power steering module", "suggestedMetric": "odometer"}
+    {"id": "LINCOLN_ODO_PSCM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, power steering module"}
   ]},
 { "hdr": "746", "rax": "74E", "dbg": true, "cmd": {"22": "4836"}, "freq": 5,
   "signals": [
@@ -321,11 +321,12 @@
   ]},
 { "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "DD05"}, "freq": 5,
   "signals": [
-    {"id": "LINCOLN_OUTDOOR_T_BCM", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "nullmax": 215, "unit": "celsius" }, "name": "Outdoor temperature, BCM"}
+    {"id": "LINCOLN_OUTDOOR_T_BCM", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Outdoor temperature, BCM"}
   ]},
 { "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "F40D"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_VSS_V2", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
+    {"id": "LINCOLN_VSS_760", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "LINCOLN_VSS_V2",  "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
 { "hdr": "764", "dbg": true, "cmd": {"22": "A224"}, "freq": 0.25,
   "signals": [
@@ -338,7 +339,7 @@
   ]},
 { "hdr": "764", "rax": "76C", "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
-    {"id": "LINCOLN_ODO_FSM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, forward sensing module", "suggestedMetric": "odometer"}
+    {"id": "LINCOLN_ODO_FSM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, forward sensing module"}
   ]},
 { "hdr": "7C7", "dbg": true, "cmd": {"22": "99AB"}, "freq": 5,
   "signals": [
@@ -1549,7 +1550,7 @@
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"22": "4850"}, "freq": 2,
   "signals": [
-    {"id": "LINCOLN_CHG_OUT_A_V2", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "amps" }, "name": "Charger DC output current"}
+    {"id": "LINCOLN_CHG_OUT_A", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "amps" }, "name": "Charger DC output current"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "dbg": true, "cmd": {"22": "4851"}, "freq": 1,
   "signals": [
@@ -1900,7 +1901,7 @@
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4850"}, "freq": 1,
   "signals": [
     {"id": "LINCOLN_HIGH_V_CHARGER_OUTPUT", "path": "Battery", "fmt": { "len": 16, "max": 65535,             "unit": "amps" }, "name": "High voltage charger output current measured"},
-    {"id": "LINCOLN_CHG_OUT_A",             "path": "Battery", "fmt": { "len": 16, "max": 600,   "div": 100, "unit": "amps" }, "name": "HV charger output current measured"}
+    {"id": "LINCOLN_CHG_OUT_A_V2",          "path": "Battery", "fmt": { "len": 16, "max": 600,   "div": 100, "unit": "amps" }, "name": "HV charger output current measured"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4851"}, "freq": 1,
   "signals": [
